@@ -1,37 +1,47 @@
-## Welcome to GitHub Pages
+# Connect4U
 
-You can use the [editor on GitHub](https://github.com/AarshOza/Connect4U/edit/master/README.md) to maintain and preview the content for your website in Markdown files.
+A landing page for an imagined platform where people share their talents. I first built it in 2020 while learning HTML and Bootstrap.
 
-Whenever you commit to this repository, GitHub Pages will run [Jekyll](https://jekyllrb.com/) to rebuild the pages in your site, from the content in your Markdown files.
+**Live:** https://connect4-u.vercel.app
 
-### Markdown
+It is a design only: there are no accounts behind it. Pressing Submit on the sign-up card only reloads the page, and the "Find Out" buttons only jump to the top. Do not type a real password. The contact form is real and emails me through [EmailJS](https://www.emailjs.com).
 
-Markdown is a lightweight and easy-to-use syntax for styling your writing. It includes conventions for
+![The top of the page](docs/home.png)
 
-```markdown
-Syntax highlighted code block
+| Contact form | Phone |
+|---|---|
+| ![The contact form](docs/contact.png) | <img src="docs/phone.png" alt="The page on a phone screen" width="260"> |
 
-# Header 1
-## Header 2
-### Header 3
+<details>
+<summary>The whole page</summary>
 
-- Bulleted
-- List
+![The whole page](docs/full.jpg)
 
-1. Numbered
-2. List
+</details>
 
-**Bold** and _Italic_ and `Code` text
+## Run
 
-[Link](url) and ![Image](src)
+Needs Node 26 (LTS). With nvm, run `nvm install` in this folder.
+
+```sh
+npm install
+npm start          # http://localhost:5173
+npm run build      # into dist/
+npx playwright install chromium
+npm test           # in a real browser; no email is sent
 ```
 
-For more details see [GitHub Flavored Markdown](https://guides.github.com/features/mastering-markdown/).
+`SCREENSHOTS=1 npm test` refreshes the pictures in `docs/`.
 
-### Jekyll Themes
+## Built with
 
-Your Pages site will use the layout and styles from the Jekyll theme you have selected in your [repository settings](https://github.com/AarshOza/Connect4U/settings). The name of this theme is saved in the Jekyll `_config.yml` configuration file.
+Plain HTML, [Bootstrap 5](https://getbootstrap.com), [Font Awesome Free](https://fontawesome.com) and [Vite](https://vite.dev). Vercel builds it using `vercel.json`.
 
-### Support or Contact
+## Changes in 2026
 
-Having trouble with Pages? Check out our [documentation](https://docs.github.com/categories/github-pages-basics/) or [contact support](https://github.com/contact) and we’ll help you sort it out.
+Modernized with [Claude Code](https://claude.com/claude-code). The original is in the git history.
+
+- Bootstrap 4 and jQuery moved to Bootstrap 5, and libraries installed with npm instead of loaded from other sites.
+- The contact form now checks its fields before sending and shows whether it worked. Before, a script error hid the result.
+- Smaller images, labelled form fields and image descriptions.
+- Added tests and screenshots, and removed the unused copy of Bootstrap's source.
