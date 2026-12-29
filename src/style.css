@@ -1,0 +1,82 @@
+/* Colours */
+:root {
+  --bs-primary: #05386b;
+  --bs-primary-rgb: 5, 56, 107;
+  --bs-body-bg: #333;
+  --bs-body-color: #fff;
+}
+
+.btn-primary {
+  --bs-btn-bg: #05386b;
+  --bs-btn-border-color: #05386b;
+  --bs-btn-hover-bg: #042a50;
+  --bs-btn-hover-border-color: #042548;
+  --bs-btn-active-bg: #042548;
+  --bs-btn-disabled-bg: #05386b;
+}
+
+#contactModal {
+  --bs-body-color: #212529;
+  --bs-body-bg: #fff;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* Navbar styling */
+
+.navbar {
+  border-bottom: #008ed6 3px solid;
+  opacity: 0.8;
+}
+
+/* HOME SECTION styling */
+
+#home-section {
+  background: url(../img/home.jpg);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+  min-height: 700px;
+}
+
+#home-section .dark-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  min-height: 700px;
+  background-color: rgba(0, 0, 0, 0.7);
+}
+
+#home-section .home-inner {
+  padding-top: 150px;
+}
+
+#home-section .fas,
+#create-section .fas {
+  color: #05386B;
+  background: #fff;
+  padding: 5px;
+  border-radius: 5px;
+}
+
+#home-section .card-form {
+  opacity: 0.7;
+}
+
+#explore-section .fas,
+#share-section .fas {
+  background: #333;
+  color: #fff;
+  padding: 5px;
+  border-radius: 5px;
+}
+
+/* White sign-up fields on the dark page. */
+.card-form .form-control {
+  --bs-body-bg: #fff;
+  --bs-body-color: #212529;
+  --bs-secondary-color: rgba(33, 37, 41, 0.75);
+}

@@ -3,124 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/emailjs-com@2.4.1/dist/email.min.js"></script>
-  <script src="https://kit.fontawesome.com/40a3572c09.js" crossorigin="anonymous"></script>
-   <script type="text/javascript">
-     (function () {
-       emailjs.init('user_2VZT14aZocQVYvGkIImPa');
-     })();
-   </script>
-
-   <script type="text/javascript">
-   function validateEmail(emailField){
-   var reg = /^([A-Za-z0-9_\-\.])+\@([A-Za-z0-9_\-\.])+\.([A-Za-z]{2,4})$/;
-
-   if (emailField.value == "" || reg.test(emailField.value) == true)
-   {
-   document.getElementById("emailError").innerHTML = 'The email is valid';
-   document.getElementById("emailError").className = "valid-feedback";
-   document.getElementById("email").className = "form-control is-valid";
-   return false;
-   }
-   document.getElementById("emailError").innerHTML = 'Invalid Email Address';
-   document.getElementById("emailError").className = "invalid-feedback";
-   document.getElementById("email").className = "form-control is-invalid";
-   return true;
-
-   }
-   function validateName(nameField){
-     var hasNumber = /\d/;
-     if (nameField.value == "" || hasNumber.test(nameField.value) == false) {
-       document.getElementById("nameError").innerHTML = 'The name looks good';
-       document.getElementById("nameError").className = "valid-feedback";
-       document.getElementById("name").className = "form-control is-valid";
-        
-        return false;
-     }
-     document.getElementById("nameError").innerHTML = 'Please enter name without numbers';
-     document.getElementById("nameError").className = "invalid-feedback";
-     document.getElementById("name").className = "form-control is-invalid";
-     return true;
-   }
-
-   function validateMessage(messageField){
-   if (messageField.value != "") {
-   document.getElementById("messageError").innerHTML = '';
-   document.getElementById("messageError").className = "valid-feedback";
-   document.getElementById("message").className = "form-control is-valid";
-
-   return false;
-   }
-   document.getElementById("messageError").innerHTML = 'The message is required';
-   document.getElementById("messageError").className = "invalid-feedback";
-   document.getElementById("message").className = "form-control is-invalid";
-   return true;
-   }
-
-     document.addEventListener('click', function (event) {
-    var nameValue = document.getElementById("name").value;
-    var emailValue = document.getElementById("email").value;
-    var messageValue = document.getElementById("message").value;
-
-  var templateParams ={
-    app_name: "Connect4U",
-    from_name: emailValue,
-    to_name: 'aarshoza@gmail.com',
-    message: messageValue,
-    name: nameValue
-  };
-    // this.id= 'contact-form'
-
-     // If the clicked element doesn't have the right selector, bail
-     if (!event.target.matches('#submit')) return;
-
-     // Don't follow the link
-     event.preventDefault();
-
-     // Log the clicked element in the console
-    //  emailjs.sendForm('service_vm0usri','template_2bdwvqv', this);
-    emailjs.send('service_vm0usri', 'template_2bdwvqv', templateParams)
-       then(function(response) {
-                document.getElementById("name").innerHTML = "";
-                document.getElementById("email").innerHTML = "";
-                document.getElementById("message").innerHTML = "";
-                var sendButton = document.getElementById("submit");
-                sendButton.setAttribute('disabled','');
-                var submitText = document.getElementById("submitText");
-                submitText.innerHTML = 'Sit back and relax your Email is sent';
-                submitText.setAttribute('class','text-success')
-            }, function(error) {
-            console.log('FAILED...', error);
-            document.getElementById("name").innerHTML = "";
-            document.getElementById("email").innerHTML = "";
-            document.getElementById("message").innerHTML = "";
-            var sendButton = document.getElementById("submit");
-            sendButton.setAttribute('disabled','');
-            var submitText = document.getElementById("submitText");
-            submitText.innerHTML = 'Cannot send email please try again after some time';
-            submitText.setAttribute('class','text-danger')
-            });
-
-     }, false);
-
-   </script>
 
 
-  <link rel="stylesheet" href="css/bootstrap.css">
 
-  <link rel='stylesheet' href='css/style.css'>
+
   <title>Connect4U</title>
+  <link rel="icon" href="data:,">
 </head>
-<body data-spy='scroll' data-target='#main-nav' id='home'>
-  <nav class="navbar navbar-inverse navbar-expand-sm bg-dark navbar-dark fixed-top" id='main-nav'>
+<body data-bs-spy="scroll" data-bs-target="#main-nav" id='home'>
+  <nav class="navbar navbar-expand-sm bg-dark fixed-top" id="main-nav" data-bs-theme="dark">
     <div class="container">
       <a class="navbar-brand" href="index.html">Connect4U</a>
-      <button class="navbar-toggler" data-toggle='collapse'  data-target='#navbarCollapse'>
+      <button type="button" class="navbar-toggler" aria-label="Toggle navigation" data-bs-toggle='collapse'  data-bs-target='#navbarCollapse'>
 
         <span class='navbar-toggler-icon'></span>
       </button>
       <div class="collapse navbar-collapse" id="navbarCollapse">
-        <ul class="navbar-nav ml-auto">
+        <ul class="navbar-nav ms-auto">
           <li class="nav-item">
             <a href="#home-section" class="nav-link">
               Home
@@ -179,19 +78,19 @@
                 <h3>Sign Up Today</h3>
                 <p> Please fill out the form to register</p>
                 <form>
-                  <div class="form-group">
-                    <input type="text" class="form-control form-control-lg" placeholder='Username'>
+                  <div class="mb-3">
+                    <input type="text" class="form-control form-control-lg" placeholder='Username' aria-label='Username'>
                   </div>
-                  <div class="form-group">
-                    <input type="email" class="form-control form-control-lg" placeholder='Email'>
+                  <div class="mb-3">
+                    <input type="email" class="form-control form-control-lg" placeholder='Email' aria-label='Email'>
                   </div>
-                  <div class="form-group">
-                    <input type="password" class="form-control form-control-lg" placeholder='Password'>
+                  <div class="mb-3">
+                    <input type="password" class="form-control form-control-lg" placeholder='Password' aria-label='Password'>
                   </div>
-                  <div class="form-group">
-                    <input type="password" class="form-control form-control-lg" placeholder='Confirm Password'>
+                  <div class="mb-3">
+                    <input type="password" class="form-control form-control-lg" placeholder='Confirm Password' aria-label='Confirm Password'>
                   </div>
-                  <input type="submit" value="Submit" class='btn btn-outline-light btn-block'>
+                  <input type="submit" value="Submit" class='btn btn-outline-light w-100'>
                 </form>
               </div>
             </div>
@@ -221,7 +120,7 @@
     <div class="container">
       <div class="row">
         <div class="col-md-6">
-          <img src="img/explore-section1.jpg" alt="" class="img-fluid mb-3 rounded-circle">
+          <img src="img/explore-section1.jpg" alt="A coffee cup asking what your talent is" class="img-fluid mb-3 rounded-circle">
         </div>
         <div class="col-md-6">
           <h3>Explore & Connect</h3>
@@ -267,7 +166,7 @@
     <div class="container">
       <div class="row">
         <div class="align-self-center col-md-6 order-2">
-          <img src="img/talent_1.jpg" alt="" class="img-fluid mb-3 rounded-circle">
+          <img src="img/talent_1.jpg" alt="Someone sketching ideas on a wall" class="img-fluid mb-3 rounded-circle">
         </div>
         <div class="col-md-6 order-1">
           <h3>Show your passion</h3>
@@ -313,7 +212,7 @@
     <div class="container">
       <div class="row">
         <div class="col-md-6">
-          <img src="img/share-section1.jpg" alt="" class="img-fluid mb-3 rounded-circle">
+          <img src="img/share-section1.jpg" alt="Friends around a fire on a beach" class="img-fluid mb-3 rounded-circle">
         </div>
         <div class="col-md-6">
           <h3>Share What you create</h3>
@@ -347,7 +246,7 @@
         <div class="col text-center py-4">
           <h3>Connect4U</h3>
           <p>Copyright &copy; <span id='year'></span></p>
-          <button class="btn btn-primary" data-toggle='modal' data-target='#contactModal'>Contact Us</button>
+          <button type="button" class="btn btn-primary" data-bs-toggle='modal' data-bs-target='#contactModal'>Contact Us</button>
         </div>
       </div>
     </div>
@@ -360,74 +259,38 @@
       <div class="modal-content">
         <div class="modal-header">
           <h5 class="modal-title">Contact Us</h5>
-          <button class="close" data-dismiss='modal'>
-            <span>&times;</span>
-          </button>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
-          <form id='contact-form'>
-            <div class="form-group">
+          <form id="contact-form" novalidate>
+            <div class="mb-3">
               <label for="name">Name</label>
-              <input id="name" name="name" type="text" class="form-control" required
-                onchange="validateName(this);">
-              <div id="nameError" class="" />
+              <input id="name" name="name" type="text" class="form-control" required pattern="[^0-9]*[^0-9\s][^0-9]*"
+               >
+              <div class="invalid-feedback">Please enter your name, without numbers</div>
             </div>
-            <div class="form-group">
+            <div class="mb-3">
               <label for="email">Email</label>
-              <input onchange="validateEmail(this);" id="email" required name="from_name" type="email"
+              <input id="email" required name="from_name" type="email"
                 class="form-control">
-                <div id="emailError" class="" />
+                <div class="invalid-feedback">Please enter a valid email address</div>
             </div>
-            <div class="form-group">
+            <div class="mb-3">
               <label for="message">Message</label>
-              <textarea id="message" name="message" class="form-control" required
-                onchange="validateMessage(this)"></textarea>
-              <div id="messageError" class="" />
+              <textarea id="message" name="message" class="form-control" required></textarea>
+              <div class="invalid-feedback">The message is required</div>
             </div>
           </form>
         </div>
         <div class='modal-footer'>
-          <button id="submit" class="btn btn-primary btn-block" data-dismiss='modal' type="submit" value="Send">Submit</button>
-          <p id="submitText" class=""></p>
+          <button id="submit" class="btn btn-primary w-100" type="submit" form="contact-form">Submit</button>
+          <p id="submitText" role="status"></p>
         </div>
       </div>
     </div>
   </div>
 
-  <script src="https://code.jquery.com/jquery-3.4.1.min.js" integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo=" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous"></script>
 
-<script>
-  // Get the current year of copyright
-
-  $('#year').text(new Date().getFullYear());
-
-  // Init ScrollSpy
-
-  $('body').scrollspy({target:'#main-nav'});
-
-  // Add smooth scrolling
-    $('#main-nav a').on('click', function (e) {
-      // Check for a hash value
-      if (this.hash !== '') {
-        // Prevent default behavior
-        e.preventDefault();
-
-        // Store hash
-        const hash = this.hash;
-
-        // Animate smooth scroll
-        $('html, body').animate({
-          scrollTop: $(hash).offset().top
-        }, 800, function () {
-          // Add hash to URL after scroll
-          window.location.hash = hash;
-          $('.navbar-collapse').collapse('hide');
-        });
-      }
-    });
-
-</script>
+  <script type="module" src="/src/main.js"></script>
 </body>
 </html>
