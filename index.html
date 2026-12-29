@@ -254,11 +254,11 @@
 
   <!-- CONTACT MODAL-->
 
-  <div class="modal fade text-dark" id='contactModal'>
+  <div class="modal fade text-dark" id='contactModal' tabindex="-1" aria-labelledby="contactTitle">
     <div class="modal-dialog">
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title">Contact Us</h5>
+          <h5 class="modal-title" id="contactTitle">Contact Us</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
@@ -271,7 +271,7 @@
             </div>
             <div class="mb-3">
               <label for="email">Email</label>
-              <input id="email" required name="from_name" type="email"
+              <input id="email" required name="from_name" type="email" pattern="[^@\s]+@[^@\s]+\.[^@\s]{2,}"
                 class="form-control">
                 <div class="invalid-feedback">Please enter a valid email address</div>
             </div>

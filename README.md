@@ -4,7 +4,7 @@ A landing page for an imagined platform where people share their talents. I firs
 
 **Live:** https://connect4-u.vercel.app
 
-It is a design only: the sign-up form and buttons do nothing, so do not type a real password. The contact form is real and emails me through [EmailJS](https://www.emailjs.com).
+It is a design only: there are no accounts behind it. Pressing Submit on the sign-up card only reloads the page, and the "Find Out" buttons only jump to the top. Do not type a real password. The contact form is real and emails me through [EmailJS](https://www.emailjs.com).
 
 ![The top of the page](docs/home.png)
 
