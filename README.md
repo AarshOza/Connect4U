@@ -4,7 +4,7 @@ A landing page for an imagined platform where people share their talents. I firs
 
 **Live:** https://connect4-u.vercel.app
 
-It is a design only: there are no accounts behind it. Pressing Submit on the sign-up card only reloads the page, and the "Find Out" buttons only jump to the top. Do not type a real password. The contact form is real and emails me through [EmailJS](https://www.emailjs.com).
+It is a design only: there are no accounts behind it. Pressing Submit on the sign-up card only reloads the page, and the "Find Out" buttons only jump to the top. Do not type a real password. The contact form is real and uses [EmailJS](https://www.emailjs.com), but it may not be sending at the moment (see the [roadmap](ROADMAP.md)).
 
 ![The top of the page](docs/home.png)
 
@@ -36,6 +36,10 @@ npm test           # in a real browser; no email is sent
 ## Built with
 
 Plain HTML, [Bootstrap 5](https://getbootstrap.com), [Font Awesome Free](https://fontawesome.com) and [Vite](https://vite.dev). Vercel builds it using `vercel.json`.
+
+## Roadmap
+
+What could come next is in [ROADMAP.md](ROADMAP.md).
 
 ## Changes in 2026
 
